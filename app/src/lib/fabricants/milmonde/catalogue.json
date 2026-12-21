@@ -1,0 +1,915 @@
+{
+ "fabricant": "Fabricant Exemple",
+ "source": "Catalogue fictif de démonstration (Fabricant Exemple)",
+ "contact": {
+  "adresse": "123, rue de l'Exemple, Ville-Exemple, QC A1A 1A1",
+  "tel": "555 555-0100",
+  "sansFrais": "1 800 555-0100",
+  "courrielSoumission": "soumission@exemple.ca",
+  "courrielInfo": "info@exemple.ca",
+  "courrielServices": "services@exemple.ca"
+ },
+ "unite": "po",
+ "formatCode": "{CODE}{largeur}-{hauteur}-{profondeur}  ex. W36-18-24.75, B15, P30-90-24.75 (largeur seule si hauteur et profondeur standard)",
+ "entete": {
+  "construction": [
+   "Mélamine blanche MB (uni 555)",
+   "Mélamine couleur bois",
+   "Contreplaqué 3/4\"",
+   "Autre"
+  ],
+  "coulisses": [
+   "AvanTech YOU anthracite (std)",
+   "AvanTech YOU blanc",
+   "Autre"
+  ],
+  "pentures": [
+   "Intermat 110°",
+   "Sensys 110° (fermeture en douceur)"
+  ],
+  "lustre": [
+   "10%",
+   "35%"
+  ],
+  "grain": [
+   "Vertical (std)",
+   "Horizontal"
+  ],
+  "glacis": [
+   "Crayonné",
+   "Essuyé"
+  ],
+  "vieillot": [
+   "Antique",
+   "Sablé"
+  ],
+  "facadeTiroir": [
+   "Uni (slab)",
+   "5 pièces"
+  ],
+  "defauts": {
+   "hauteurCoupDePied": 4.5,
+   "jeuComptoir": 0.25,
+   "hauteurBas": 34.75,
+   "profondeurBasSansPorte": 23.75,
+   "hauteurBasSurPattes": 30.25,
+   "hauteurVanite": 33,
+   "tablette": "1 ajustable, prof. 15-3/4\", base"
+  }
+ },
+ "accessoires": [
+  {
+   "code": "PAN",
+   "nom": "Panneau fini 2 côtés",
+   "page": 50
+  },
+  {
+   "code": "BC",
+   "nom": "Panneau de caisson type C",
+   "page": 50
+  },
+  {
+   "code": "BB",
+   "nom": "Panneau de caisson type B",
+   "page": 50
+  },
+  {
+   "code": "CFO90",
+   "nom": "Filler de coin 90°",
+   "page": 51
+  },
+  {
+   "code": "F",
+   "nom": "Filler droit",
+   "page": 51
+  },
+  {
+   "code": "LBAO",
+   "nom": "Cache-lumière",
+   "page": 52
+  },
+  {
+   "code": "VD",
+   "nom": "Cantonnière",
+   "page": 52
+  },
+  {
+   "code": "WMS",
+   "nom": "Tablette murale",
+   "page": 53
+  },
+  {
+   "code": "HCB",
+   "nom": "Boîte de hotte",
+   "page": 53
+  }
+ ],
+ "moulures": {
+  "crown_ogee": [
+   "TM-116",
+   "TM-117"
+  ],
+  "deco": [
+   "M-100"
+  ],
+  "cache_lumiere": [
+   "LV-100"
+  ],
+  "plinthes": [
+   "BB-100",
+   "BB-101"
+  ],
+  "pages": "54-55"
+ },
+ "portes": {
+  "bois_placage": [
+   "Shaker placage",
+   "Slab placage"
+  ],
+  "mdf_peint": [
+   "Shaker 2 pièces",
+   "Slab MDF"
+  ],
+  "thermoplastique_polymere": [
+   "Thermo 1"
+  ],
+  "polyester": [
+   "Poly 1"
+  ],
+  "melamine_tfl": [
+   "Slab TFL"
+  ],
+  "essences_bois": [
+   "Merisier",
+   "Chêne blanc",
+   "Érable"
+  ],
+  "pages": "20-30",
+  "note": "Catalogue fictif : couleurs et modèles de démonstration seulement."
+ },
+ "modules_format": "largeur/hauteur/profondeur = [min, max] en pouces (null = voir la page du spec book). Extraction automatique : valider chaque ligne contre pageSpecBook.",
+ "modules": [
+  {
+   "code": "W",
+   "nom": "Armoire murale",
+   "categorie": "mural",
+   "pageSpecBook": 10,
+   "profondeur": [
+    12.75,
+    24.75
+   ],
+   "largeur": [
+    9.0,
+    54.0
+   ],
+   "hauteur": [
+    12.0,
+    60.0
+   ],
+   "description": "Portes pleine hauteur, nombre selon la largeur."
+  },
+  {
+   "code": "WFD",
+   "nom": "Armoire murale à porte relevante",
+   "categorie": "mural",
+   "pageSpecBook": 11,
+   "profondeur": [
+    12.75,
+    18.75
+   ],
+   "largeur": [
+    12.0,
+    42.0
+   ],
+   "hauteur": [
+    24.0,
+    60.0
+   ],
+   "description": "Une porte relevante en haut."
+  },
+  {
+   "code": "WSWR",
+   "nom": "Casier à vin mural",
+   "categorie": "mural",
+   "pageSpecBook": 12,
+   "profondeur": [
+    12.75,
+    12.75
+   ],
+   "largeur": [
+    6.0,
+    24.0
+   ],
+   "hauteur": [
+    24.0,
+    48.0
+   ],
+   "description": "Casier à bouteilles ouvert."
+  },
+  {
+   "code": "TD",
+   "nom": "Tablettes décoratives murales",
+   "categorie": "mural",
+   "pageSpecBook": 13,
+   "profondeur": [
+    12.75,
+    12.75
+   ],
+   "largeur": [
+    9.0,
+    18.0
+   ],
+   "hauteur": [
+    24.0,
+    60.0
+   ],
+   "description": "Caisson ouvert à tablettes."
+  },
+  {
+   "code": "WP",
+   "nom": "Armoire murale de péninsule",
+   "categorie": "mural",
+   "pageSpecBook": 14,
+   "profondeur": [
+    12.75,
+    12.75
+   ],
+   "largeur": [
+    12.0,
+    54.0
+   ],
+   "hauteur": [
+    18.0,
+    48.0
+   ],
+   "description": "Accessible des deux côtés."
+  },
+  {
+   "code": "CTAM",
+   "nom": "Armoire de comptoir à rideau",
+   "categorie": "mural",
+   "pageSpecBook": 15,
+   "profondeur": null,
+   "largeur": null,
+   "hauteur": null,
+   "description": "Dimensions à préciser."
+  },
+  {
+   "code": "WCD",
+   "nom": "Armoire murale de coin en diagonale",
+   "categorie": "mural",
+   "pageSpecBook": 16,
+   "profondeur": [
+    13.0,
+    13.5
+   ],
+   "largeur": null,
+   "hauteur": [
+    24.0,
+    48.0
+   ],
+   "description": "Coin à 45°."
+  },
+  {
+   "code": "WER",
+   "nom": "Armoire murale de coin 90°",
+   "categorie": "mural",
+   "pageSpecBook": 17,
+   "profondeur": [
+    12.75,
+    12.75
+   ],
+   "largeur": null,
+   "hauteur": [
+    24.0,
+    48.0
+   ],
+   "description": "Coin en L, accès facile."
+  },
+  {
+   "code": "WC",
+   "nom": "Armoire murale de coin aveugle",
+   "categorie": "mural",
+   "pageSpecBook": 18,
+   "profondeur": [
+    13.5,
+    13.625
+   ],
+   "largeur": [
+    24.0,
+    54.0
+   ],
+   "hauteur": [
+    24.0,
+    60.0
+   ],
+   "description": "Coin aveugle."
+  },
+  {
+   "code": "B",
+   "nom": "Armoire du bas, porte pleine hauteur",
+   "categorie": "bas",
+   "pageSpecBook": 19,
+   "profondeur": [
+    12.75,
+    23.75
+   ],
+   "largeur": [
+    6.0,
+    54.0
+   ],
+   "hauteur": [
+    34.75,
+    34.75
+   ]
+  },
+  {
+   "code": "BH",
+   "nom": "Armoire du bas haute, porte pleine hauteur",
+   "categorie": "bas",
+   "pageSpecBook": 20,
+   "profondeur": [
+    12.75,
+    23.75
+   ],
+   "largeur": [
+    6.0,
+    54.0
+   ],
+   "hauteur": [
+    40.75,
+    40.75
+   ]
+  },
+  {
+   "code": "BD",
+   "nom": "Armoire du bas avec tiroir",
+   "categorie": "bas",
+   "pageSpecBook": 21,
+   "profondeur": [
+    12.75,
+    23.75
+   ],
+   "largeur": [
+    12.0,
+    54.0
+   ],
+   "hauteur": [
+    34.75,
+    34.75
+   ],
+   "description": "Tiroir en haut, porte en dessous."
+  },
+  {
+   "code": "SB",
+   "nom": "Armoire d'évier ou de cuisinière",
+   "categorie": "bas",
+   "pageSpecBook": 22,
+   "profondeur": [
+    23.75,
+    23.75
+   ],
+   "largeur": [
+    18.0,
+    42.0
+   ],
+   "hauteur": [
+    34.75,
+    34.75
+   ]
+  },
+  {
+   "code": "SB-FD",
+   "nom": "Armoire d'évier avec faux tiroir",
+   "categorie": "bas",
+   "pageSpecBook": 23,
+   "profondeur": [
+    23.75,
+    23.75
+   ],
+   "largeur": [
+    18.0,
+    42.0
+   ],
+   "hauteur": [
+    34.75,
+    34.75
+   ]
+  },
+  {
+   "code": "SB-TD",
+   "nom": "Armoire d'évier avec bascule",
+   "categorie": "bas",
+   "pageSpecBook": 24,
+   "profondeur": [
+    23.75,
+    23.75
+   ],
+   "largeur": [
+    18.0,
+    42.0
+   ],
+   "hauteur": [
+    34.75,
+    34.75
+   ]
+  },
+  {
+   "code": "BP",
+   "nom": "Armoire du bas de péninsule",
+   "categorie": "bas",
+   "pageSpecBook": 25,
+   "profondeur": [
+    23.75,
+    23.75
+   ],
+   "largeur": [
+    12.0,
+    54.0
+   ],
+   "hauteur": [
+    34.75,
+    34.75
+   ]
+  },
+  {
+   "code": "BPD",
+   "nom": "Armoire du bas de péninsule avec tiroir",
+   "categorie": "bas",
+   "pageSpecBook": 26,
+   "profondeur": [
+    23.75,
+    23.75
+   ],
+   "largeur": [
+    12.0,
+    54.0
+   ],
+   "hauteur": [
+    34.75,
+    34.75
+   ]
+  },
+  {
+   "code": "DB2",
+   "nom": "Banc de 2 tiroirs",
+   "categorie": "bas",
+   "pageSpecBook": 27,
+   "profondeur": [
+    23.75,
+    23.75
+   ],
+   "largeur": [
+    12.0,
+    42.0
+   ],
+   "hauteur": [
+    34.75,
+    34.75
+   ]
+  },
+  {
+   "code": "DB3",
+   "nom": "Banc de 3 tiroirs",
+   "categorie": "bas",
+   "pageSpecBook": 28,
+   "profondeur": [
+    23.75,
+    23.75
+   ],
+   "largeur": [
+    12.0,
+    42.0
+   ],
+   "hauteur": [
+    34.75,
+    34.75
+   ]
+  },
+  {
+   "code": "DB4",
+   "nom": "Banc de 4 tiroirs",
+   "categorie": "bas",
+   "pageSpecBook": 29,
+   "profondeur": [
+    23.75,
+    23.75
+   ],
+   "largeur": [
+    12.0,
+    42.0
+   ],
+   "hauteur": [
+    34.75,
+    34.75
+   ]
+  },
+  {
+   "code": "DB5",
+   "nom": "Banc de 5 tiroirs",
+   "categorie": "bas",
+   "pageSpecBook": 30,
+   "profondeur": [
+    23.75,
+    23.75
+   ],
+   "largeur": [
+    12.0,
+    42.0
+   ],
+   "hauteur": [
+    34.75,
+    34.75
+   ]
+  },
+  {
+   "code": "BMOD",
+   "nom": "Armoire du bas pour micro-ondes avec tiroir",
+   "categorie": "bas",
+   "pageSpecBook": 31,
+   "profondeur": [
+    20.75,
+    23.75
+   ],
+   "largeur": [
+    24.0,
+    39.0
+   ],
+   "hauteur": [
+    34.75,
+    34.75
+   ]
+  },
+  {
+   "code": "BO",
+   "nom": "Armoire du bas pour four",
+   "categorie": "bas",
+   "pageSpecBook": 32,
+   "profondeur": [
+    23.75,
+    23.75
+   ],
+   "largeur": null,
+   "hauteur": [
+    34.75,
+    34.75
+   ]
+  },
+  {
+   "code": "BSWR",
+   "nom": "Casier à vin du bas",
+   "categorie": "bas",
+   "pageSpecBook": 33,
+   "profondeur": [
+    12.75,
+    12.75
+   ],
+   "largeur": [
+    6.0,
+    24.0
+   ],
+   "hauteur": [
+    34.75,
+    34.75
+   ]
+  },
+  {
+   "code": "BBUF",
+   "nom": "Buffet bas",
+   "categorie": "bas",
+   "pageSpecBook": 34,
+   "profondeur": null,
+   "largeur": null,
+   "hauteur": [
+    34.75,
+    34.75
+   ]
+  },
+  {
+   "code": "BBUF-FD",
+   "nom": "Buffet bas avec faux tiroir",
+   "categorie": "bas",
+   "pageSpecBook": 35,
+   "profondeur": null,
+   "largeur": null,
+   "hauteur": [
+    34.75,
+    34.75
+   ]
+  },
+  {
+   "code": "BER",
+   "nom": "Armoire de coin du bas 90°",
+   "categorie": "bas",
+   "pageSpecBook": 36,
+   "profondeur": [
+    23.75,
+    23.75
+   ],
+   "largeur": null,
+   "hauteur": [
+    34.75,
+    34.75
+   ],
+   "description": "Coin en L, accès facile."
+  },
+  {
+   "code": "BC",
+   "nom": "Armoire de coin aveugle du bas",
+   "categorie": "bas",
+   "pageSpecBook": 37,
+   "profondeur": [
+    24.5,
+    24.5
+   ],
+   "largeur": [
+    36.0,
+    54.0
+   ],
+   "hauteur": [
+    34.75,
+    34.75
+   ]
+  },
+  {
+   "code": "BBC",
+   "nom": "Armoire de coin aveugle du bas avec tiroir",
+   "categorie": "bas",
+   "pageSpecBook": 38,
+   "profondeur": [
+    24.5,
+    24.5
+   ],
+   "largeur": [
+    36.0,
+    54.0
+   ],
+   "hauteur": [
+    34.75,
+    34.75
+   ]
+  },
+  {
+   "code": "BCD",
+   "nom": "Armoire de coin du bas en diagonale",
+   "categorie": "bas",
+   "pageSpecBook": 39,
+   "profondeur": [
+    24.0,
+    24.0
+   ],
+   "largeur": null,
+   "hauteur": [
+    34.75,
+    34.75
+   ],
+   "description": "Coin à 45°."
+  },
+  {
+   "code": "P",
+   "nom": "Garde-manger",
+   "categorie": "colonne",
+   "pageSpecBook": 40,
+   "profondeur": [
+    12.75,
+    23.75
+   ],
+   "largeur": [
+    30.0,
+    39.0
+   ],
+   "hauteur": [
+    84.0,
+    96.0
+   ]
+  },
+  {
+   "code": "P1D",
+   "nom": "Garde-manger avec 1 tiroir",
+   "categorie": "colonne",
+   "pageSpecBook": 41,
+   "profondeur": [
+    23.75,
+    23.75
+   ],
+   "largeur": [
+    30.0,
+    39.0
+   ],
+   "hauteur": [
+    84.0,
+    96.0
+   ]
+  },
+  {
+   "code": "P3D",
+   "nom": "Garde-manger avec 3 tiroirs",
+   "categorie": "colonne",
+   "pageSpecBook": 42,
+   "profondeur": [
+    23.75,
+    23.75
+   ],
+   "largeur": [
+    30.0,
+    39.0
+   ],
+   "hauteur": [
+    84.0,
+    96.0
+   ]
+  },
+  {
+   "code": "U",
+   "nom": "Armoire utilitaire",
+   "categorie": "colonne",
+   "pageSpecBook": 43,
+   "profondeur": [
+    17.75,
+    24.625
+   ],
+   "largeur": [
+    12.0,
+    39.0
+   ],
+   "hauteur": [
+    84.0,
+    96.0
+   ]
+  },
+  {
+   "code": "SMO",
+   "nom": "Colonne pour micro-ondes",
+   "categorie": "colonne",
+   "pageSpecBook": 44,
+   "profondeur": [
+    18.75,
+    23.75
+   ],
+   "largeur": [
+    30.0,
+    39.0
+   ],
+   "hauteur": [
+    84.0,
+    96.0
+   ]
+  },
+  {
+   "code": "DOC",
+   "nom": "Colonne pour deux fours",
+   "categorie": "colonne",
+   "pageSpecBook": 45,
+   "profondeur": [
+    23.75,
+    23.75
+   ],
+   "largeur": [
+    30.0,
+    39.0
+   ],
+   "hauteur": [
+    84.0,
+    96.0
+   ]
+  },
+  {
+   "code": "MOC",
+   "nom": "Colonne four et micro-ondes",
+   "categorie": "colonne",
+   "pageSpecBook": 46,
+   "profondeur": [
+    23.75,
+    23.75
+   ],
+   "largeur": [
+    30.0,
+    39.0
+   ],
+   "hauteur": [
+    84.0,
+    96.0
+   ]
+  },
+  {
+   "code": "SOC",
+   "nom": "Colonne pour four",
+   "categorie": "colonne",
+   "pageSpecBook": 47,
+   "profondeur": [
+    23.75,
+    23.75
+   ],
+   "largeur": [
+    30.0,
+    39.0
+   ],
+   "hauteur": [
+    84.0,
+    96.0
+   ]
+  },
+  {
+   "code": "BUF",
+   "nom": "Buffet haut",
+   "categorie": "colonne",
+   "pageSpecBook": 48,
+   "profondeur": null,
+   "largeur": [
+    13.5,
+    24.5
+   ],
+   "hauteur": [
+    84.0,
+    96.0
+   ]
+  },
+  {
+   "code": "V",
+   "nom": "Vanité",
+   "categorie": "vanite",
+   "pageSpecBook": 49,
+   "profondeur": [
+    20.75,
+    20.75
+   ],
+   "largeur": [
+    9.0,
+    54.0
+   ],
+   "hauteur": [
+    33.0,
+    33.0
+   ]
+  },
+  {
+   "code": "VD",
+   "nom": "Vanité avec tiroir",
+   "categorie": "vanite",
+   "pageSpecBook": 50,
+   "profondeur": [
+    20.75,
+    20.75
+   ],
+   "largeur": null,
+   "hauteur": [
+    33.0,
+    33.0
+   ]
+  },
+  {
+   "code": "SV-FD",
+   "nom": "Vanité d'évier avec faux tiroir",
+   "categorie": "vanite",
+   "pageSpecBook": 51,
+   "profondeur": [
+    21.75,
+    21.75
+   ],
+   "largeur": [
+    18.0,
+    42.0
+   ],
+   "hauteur": [
+    33.0,
+    33.0
+   ]
+  },
+  {
+   "code": "VD3",
+   "nom": "Vanité, banc de 3 tiroirs",
+   "categorie": "vanite",
+   "pageSpecBook": 52,
+   "profondeur": [
+    21.75,
+    21.75
+   ],
+   "largeur": [
+    12.0,
+    42.0
+   ],
+   "hauteur": [
+    33.0,
+    33.0
+   ]
+  },
+  {
+   "code": "VD4",
+   "nom": "Vanité, banc de 4 tiroirs",
+   "categorie": "vanite",
+   "pageSpecBook": 53,
+   "profondeur": [
+    21.75,
+    21.75
+   ],
+   "largeur": [
+    12.0,
+    42.0
+   ],
+   "hauteur": [
+    33.0,
+    33.0
+   ]
+  }
+ ]
+}

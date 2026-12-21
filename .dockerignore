@@ -1,0 +1,17 @@
+# Docker lit ce fichier à la racine du contexte (la racine du dépôt), pas app/.dockerignore.
+# Le Dockerfile ne copie que app/ et docker-entrypoint.sh : tout le reste est exclu.
+*
+!Dockerfile
+!docker-entrypoint.sh
+!app/
+
+# Artefacts locaux dans app/ (régénérés dans l'image par npm install / npm run build)
+app/node_modules
+app/.next
+app/uploads
+app/graphify-out
+app/.impeccable
+app/tsconfig.tsbuildinfo
+app/.git
+app/.env
+app/.env*.local

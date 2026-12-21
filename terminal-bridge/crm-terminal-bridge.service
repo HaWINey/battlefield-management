@@ -1,0 +1,18 @@
+# Gabarit d'unité systemd (utilisateur) pour le pont terminal.
+# Installation : bash terminal-bridge/installer.sh (remplace __DEPOT__ par le chemin du dépôt), ou à la main :
+#   sed "s#__DEPOT__#$PWD#g" terminal-bridge/crm-terminal-bridge.service > ~/.config/systemd/user/crm-terminal-bridge.service
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now crm-terminal-bridge
+#   loginctl enable-linger "$USER"   # le service survit à la déconnexion SSH (peut demander sudo)
+[Unit]
+Description=Pont terminal CRM (session tmux claude-crm via HTTP pour /terminal)
+After=network.target
+
+[Service]
+EnvironmentFile=__DEPOT__/terminal-bridge/.env
+ExecStart=/usr/bin/node __DEPOT__/terminal-bridge/server.mjs
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target

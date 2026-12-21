@@ -1,0 +1,14 @@
+{
+  "murs_lus_sur_le_plan": [{ "numero": 1, "longueur_mm": 3050 }],
+  "elements": [
+    { "type": "FENETRE", "mur": 2, "position_mm": 1450, "largeur_mm": 1100, "hauteur_sol_mm": 1050, "indice": "photo 1 : fenêtre au-dessus de l'évier" },
+    { "type": "EVIER", "mur": 2, "position_mm": 1700, "largeur_mm": 760, "indice": "photo 1 : évier double sous la fenêtre" },
+    { "type": "ARMOIRE_BASSE", "mur": 2, "position_mm": 1450, "largeur_mm": 1500, "profondeur_mm": 610, "hauteur_mm": 870, "etat": "CONFIRMEE", "indice": "photo 1 : caissons sous l'évier" },
+    { "type": "ARMOIRE_HAUTE", "mur": 3, "position_mm": 0, "largeur_mm": 1800, "hauteur_sol_mm": 1450, "indice": "photo 1 : rangée d'armoires hautes à droite" },
+    { "type": "LAVE_VAISSELLE", "mur": 2, "position_mm": 840, "largeur_mm": 610, "indice": "photo 1 : lave-vaisselle blanc" },
+    { "type": "COMPTOIR", "mur": 3, "position_mm": 0, "largeur_mm": 2400, "indice": "photo 1 : comptoir en L" },
+    { "type": "ARMOIRE_BASSE", "mur": 3, "position_mm": 2800, "largeur_mm": 900, "indice": "photo 1 : caisson d'angle" },
+    { "type": "RADIATEUR", "mur": 7, "position_mm": 100, "largeur_mm": 900, "indice": "photo 1 : plinthe chauffante à gauche" }
+  ],
+  "notes": ["La photo ne montre pas le mur derrière le photographe."]
+}

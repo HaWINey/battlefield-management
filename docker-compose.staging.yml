@@ -1,0 +1,62 @@
+# STAGING (étape 0 R13) — copie isolée du CRM pour essayer une image AVANT la prod.
+# Démarrage : construire l'image de l'app, puis lancer ce fichier avec -f docker-compose.staging.yml ;
+# rôles Postgres de la base de staging : scripts/staging-roles.sh.
+# Base SÉPARÉE (volume crm_staging_pgdata), port 127.0.0.1:3011 seulement (aucun tunnel), APP_ENV=staging :
+# AUCUN envoi réel (courriel, texto, Meta, Postiz, ChatbotX) — lib/environnement.ts journalise et ignore.
+# Les clés d'envoi sont en plus vidées ici (défense en profondeur). Aucun cron/n8n ne doit viser ce conteneur.
+name: crm-staging
+services:
+  staging-postgres:
+    image: postgres:16-alpine
+    container_name: crm-staging-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: crm
+      POSTGRES_PASSWORD: ${STAGING_POSTGRES_PASSWORD:-staging}
+      POSTGRES_DB: crm
+    volumes:
+      - crm_staging_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U crm -d crm"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  staging-app:
+    image: ${IMAGE:-crm-crm-app:latest}
+    container_name: crm-staging-app
+    restart: "no"
+    depends_on:
+      staging-postgres:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      APP_ENV: staging
+      NODE_ENV: production
+      DATABASE_URL: postgresql://crm:${STAGING_POSTGRES_PASSWORD:-staging}@staging-postgres:5432/crm?schema=public
+      DATABASE_URL_PORTAIL: ""
+      # .env donne les adresses de la PROD pour ces deux rôles : on les remplace TOUJOURS par la base de staging
+      # (sinon l'app vise crm-postgres). Rôles créés dans la base de staging par scripts/staging-roles.sh.
+      DATABASE_URL_APP: postgresql://crm_app:${STAGING_APP_PASSWORD:-staging-app}@staging-postgres:5432/crm?schema=public
+      DATABASE_URL_MCP_READONLY: postgresql://mcp_readonly:${STAGING_MCP_PASSWORD:-staging-mcp}@staging-postgres:5432/crm?schema=public
+      AUTH_SECRET: ${STAGING_AUTH_SECRET:-staging-seulement-jamais-en-prod}
+      AUTH_TRUST_HOST: "true"
+      AUTH_URL: http://localhost:3011
+      SMS_ENABLED: "false"
+      TWILIO_AUTH_TOKEN: ""
+      TWILIO_ACCOUNT_SID: ""
+      META_CAPI_TOKEN: ""
+      META_PIXEL_ID: ""
+      POSTIZ_API_KEY: ""
+      CHATBOTX_API_KEY: ""
+      MCP_WRITE_ENABLED: "false"
+      INTAKE_SECRET: staging-seulement
+    ports:
+      - "127.0.0.1:3011:3000"
+    volumes:
+      - crm_staging_uploads:/app/uploads
+
+volumes:
+  crm_staging_pgdata:
+  crm_staging_uploads:

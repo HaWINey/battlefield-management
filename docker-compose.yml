@@ -1,0 +1,172 @@
+services:
+  crm-postgres:
+    image: postgres:16-alpine
+    container_name: crm-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-crm}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD requis dans .env}
+      POSTGRES_DB: ${POSTGRES_DB:-crm}
+    volumes:
+      - crm_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-crm} -d ${POSTGRES_DB:-crm}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - crm
+
+  crm-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: crm-app
+    restart: unless-stopped
+    depends_on:
+      crm-postgres:
+        condition: service_healthy
+    # Tout .env est transmis à l'app : une variable réglée dans .env n'est plus jamais ignorée.
+    # Le bloc environment ci-dessous garde les valeurs construites ou par défaut (il a priorité).
+    # Liste et rôle de chaque variable : app/src/lib/config/variables.ts (vérifiée au démarrage).
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://${POSTGRES_USER:-crm}:${POSTGRES_PASSWORD}@crm-postgres:5432/${POSTGRES_DB:-crm}?schema=public
+      AUTH_SECRET: ${AUTH_SECRET:?AUTH_SECRET requis dans .env}
+      AUTH_TRUST_HOST: "true"
+      AUTH_URL: ${AUTH_URL:-http://localhost:3010}
+      SUPERADMIN_EMAIL: ${SUPERADMIN_EMAIL:-admin@example.com}
+      SUPERADMIN_NAME: ${SUPERADMIN_NAME:-Administrateur}
+      # SMS (Twilio, lib/sms.ts) — false = canal coupé : les envois deviennent des no-op.
+      SMS_ENABLED: ${SMS_ENABLED:-true}
+      # Twilio : webhook entrant /api/webhooks/twilio-sms
+      TWILIO_ACCOUNT_SID: ${TWILIO_ACCOUNT_SID:-}
+      TWILIO_AUTH_TOKEN: ${TWILIO_AUTH_TOKEN:-}
+      TWILIO_FROM_NUMBER: ${TWILIO_FROM_NUMBER:-}
+      TWILIO_WEBHOOK_URL: ${TWILIO_WEBHOOK_URL:-}
+      INTAKE_SECRET: ${INTAKE_SECRET:-}
+      # Jeton du connecteur MCP « Battlefield » (/api/mcp)
+      MCP_TOKEN: ${MCP_TOKEN:-}
+      # Rendus IA (Replicate) — section Chantiers › Rendus IA
+      REPLICATE_API_TOKEN: ${REPLICATE_API_TOKEN:-}
+      REPLICATE_MODEL: ${REPLICATE_MODEL:-adirik/interior-design}
+      # Garde-fous des rendus IA OpenRouter (compteurs AuditLog, voir src/lib/rendu-budget.ts)
+      RENDU_MAX_PAR_HEURE: ${RENDU_MAX_PAR_HEURE:-30}
+      RENDU_MAX_PAR_HEURE_GLOBAL: ${RENDU_MAX_PAR_HEURE_GLOBAL:-60}
+      RENDU_BUDGET_MENSUEL_USD: ${RENDU_BUDGET_MENSUEL_USD:-25}
+      RENDU_RESERVE_CREDIT_USD: ${RENDU_RESERVE_CREDIT_USD:-20}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      GOOGLE_CALENDAR_ID: ${GOOGLE_CALENDAR_ID:-}
+      # Lien « Laisser un avis » Google Business (demande d'avis après projet)
+      GOOGLE_REVIEW_URL: ${GOOGLE_REVIEW_URL:-}
+      VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-}
+      VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-}
+      VAPID_SUBJECT: ${VAPID_SUBJECT:-mailto:admin@example.com}
+      # Partenaires (Référencement) : adresse postale exigée par la LCAP dans les courriels
+      # de suivi ; clé Google Places (recherche de designers/courtiers) et son plafond mensuel.
+      ADRESSE_POSTALE_OPERATRICE: ${ADRESSE_POSTALE_OPERATRICE:-}
+      PARTENAIRE_FOLLOWUP_OFFSETS_DAYS: ${PARTENAIRE_FOLLOWUP_OFFSETS_DAYS:-}
+      GOOGLE_PLACES_API_KEY: ${GOOGLE_PLACES_API_KEY:-}
+      PLACES_MAX_APPELS_MOIS: ${PLACES_MAX_APPELS_MOIS:-}
+      QUIET_HOURS: ${QUIET_HOURS:-21-09}
+      FOLLOWUP_OFFSETS_DAYS: ${FOLLOWUP_OFFSETS_DAYS:-2,5,10}
+      REMINDER_OFFSETS_HOURS: ${REMINDER_OFFSETS_HOURS:-24,2}
+      # IA : OpenRouter (défaut) ou claude — Ollama retiré le 2026-10-01
+      LLM_PROVIDER: ${LLM_PROVIDER:-openrouter}
+      AUTO_MODE: ${AUTO_MODE:-semi}
+      # OpenRouter / IA (assistante des leads si LLM_PROVIDER=openrouter + analyste Analytique)
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OPENROUTER_MODEL: ${OPENROUTER_MODEL:-anthropic/claude-sonnet-4.5}
+      AI_MODEL: ${AI_MODEL:-anthropic/claude-sonnet-4-5}
+      ZONE_CODES_POSTAUX: ${ZONE_CODES_POSTAUX:-G1,G2,G3,G6,G7}
+      MAX_TURNS: ${MAX_TURNS:-12}
+      # Gmail OAuth
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      GOOGLE_ADS_CUSTOMER_ID: ${GOOGLE_ADS_CUSTOMER_ID:-}
+      GOOGLE_ADS_LOGIN_CUSTOMER_ID: ${GOOGLE_ADS_LOGIN_CUSTOMER_ID:-}
+      GOOGLE_ADS_DEVELOPER_TOKEN: ${GOOGLE_ADS_DEVELOPER_TOKEN:-}
+      GOOGLE_ADS_API_VERSION: ${GOOGLE_ADS_API_VERSION:-}
+      GMAIL_FROM: ${GMAIL_FROM:-}
+      # Météo
+      WEATHER_LAT: ${WEATHER_LAT:-}
+      WEATHER_LON: ${WEATHER_LON:-}
+      WEATHER_PLACE: ${WEATHER_PLACE:-}
+      WEATHER_TZ: ${WEATHER_TZ:-}
+      # Terminal web persistant (pont optionnel sur l'hôte, voir terminal-bridge/ ; ex. http://host.docker.internal:7681). Vide = coupé.
+      TERMINAL_BRIDGE_URL: ${TERMINAL_BRIDGE_URL:-}
+      TERMINAL_BRIDGE_TOKEN: ${TERMINAL_BRIDGE_TOKEN:-}
+      # Meta : Ads Insights + Lead Ads (webhook) + Pixel / Conversions API
+      META_APP_ID: ${META_APP_ID:-}
+      META_APP_SECRET: ${META_APP_SECRET:-}
+      META_AD_ACCOUNT_ID: ${META_AD_ACCOUNT_ID:-}
+      META_PAGE_ID: ${META_PAGE_ID:-}
+      META_WEBHOOK_VERIFY_TOKEN: ${META_WEBHOOK_VERIFY_TOKEN:-}
+      META_SYSTEM_USER_TOKEN: ${META_SYSTEM_USER_TOKEN:-}
+      META_PIXEL_ID: ${META_PIXEL_ID:-}
+      META_CAPI_TOKEN: ${META_CAPI_TOKEN:-}
+      META_CAPI_TEST_CODE: ${META_CAPI_TEST_CODE:-}
+      # Postiz (auto-hébergé, optionnel) : stats des réseaux sociaux dans Marketing & analyse
+      # ex. http://postiz:5000/api/public/v1 si Postiz est sur le même réseau Docker. Vide = coupé.
+      POSTIZ_API_URL: ${POSTIZ_API_URL:-}
+      POSTIZ_API_KEY: ${POSTIZ_API_KEY:-}
+      # ChatbotX (optionnel, Messenger/Instagram) : URL de l'API de votre instance + jeton « API Access Token »
+      CHATBOTX_API_URL: ${CHATBOTX_API_URL:-}
+      CHATBOTX_API_KEY: ${CHATBOTX_API_KEY:-}
+      # Rendu 3D sur carte graphique (service crm-rendu3d ci-dessous, profil « rendu3d ») ;
+      # mettre http://crm-rendu3d:8095 après avoir démarré ce profil. Vide = coupé.
+      RENDU3D_URL: ${RENDU3D_URL:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:${APP_PORT:-3010}:3000"
+    volumes:
+      - crm_uploads:/app/uploads
+      # Sauvegarde pg_dump faite par l'entrypoint à chaque démarrage, avant les migrations (15 gardées).
+      - ./backups/demarrage:/sauvegardes
+      # Porte-à-porte (plan 18) : fond de carte PMTiles de la région et polices (hors git, app/scripts/pap/README-tuiles.md).
+      - ./tuiles:/tuiles:ro
+    networks:
+      - crm
+      # Pour joindre un n8n ou un Postiz auto-hébergé par le réseau Docker, ajouter ici leur réseau
+      # (et le déclarer « external » en bas du fichier).
+
+  # OPTIONNEL — rendu 3D du configurateur sur carte graphique (Chromium sans écran, WebGL par ANGLE/EGL) : captures
+  # des vues et images réalistes sans que personne ouvre l'éditeur. Réseau interne seulement.
+  # Exige un GPU exposé par /dev/dri. Démarrage : docker compose --profile rendu3d up -d
+  # RENDER_GID / VIDEO_GID : identifiants des groupes « render » et « video » de l'hôte (getent group render video).
+  crm-rendu3d:
+    profiles: ["rendu3d"]
+    build:
+      context: ./rendu3d
+    image: crm-rendu3d:latest
+    container_name: crm-rendu3d
+    restart: unless-stopped
+    devices:
+      - /dev/dri:/dev/dri
+    group_add:
+      - "${RENDER_GID:-993}"
+      - "${VIDEO_GID:-44}"
+    environment:
+      CRM_URL: http://crm-app:3000
+    shm_size: 1gb
+    mem_limit: 3g
+    networks:
+      - crm
+
+  # Tâches périodiques : aucun conteneur « worker ». Un minuteur externe (cron de l'hôte, n8n…) appelle
+  # POST http://crm-app:3000/api/worker/<route> avec l'en-tête x-worker-secret = INTAKE_SECRET
+  # (voir README, « Tâches périodiques »).
+
+volumes:
+  crm_pgdata:
+  crm_uploads:
+
+networks:
+  crm:
+  # Exemple de réseau externe (n8n, Postiz…) :
+  # postiz:
+  #   name: postiz_default
+  #   external: true

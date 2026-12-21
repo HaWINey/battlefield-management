@@ -1,0 +1,120 @@
+{
+  "consigne": "Edit this photo of a {room_en}. Keep EXACTLY the same camera position, perspective,\nroom dimensions, walls, ceiling height, windows and doors, and the positions of\nplumbing and major appliances. Renovate it as follows: {style_prompt} {options}\nReplace ALL dated surfaces and fixtures: nothing of the old finishes, flooring, wall coverings or light\nfixtures should remain, and worn appliances look new but stay in the same positions.\nPhotorealistic interior photography, natural daylight plus warm recessed lighting,\nrealistic materials commonly available in Quebec, Canada. Clean, finished, no\nconstruction debris. Do not add people, pets, text, logos or watermarks.\nOutput a single image.",
+  "pieces": {
+    "cuisine": {
+      "nom": "Cuisine",
+      "room_en": "kitchen",
+      "styles": {
+        "blanc-moderne": {
+          "nom": "Blanc moderne",
+          "style_prompt": "Flat-panel matte white cabinets with handleless or slim black pulls, white quartz countertops with subtle veining, full-height quartz backsplash, light oak engineered hardwood floor, stainless appliances."
+        },
+        "bois-chaleureux": {
+          "nom": "Bois chaleureux",
+          "style_prompt": "Natural walnut lower cabinets and warm white upper cabinets, warm white quartz countertops, zellige-style white tile backsplash, brushed brass hardware, light oak floor."
+        },
+        "noir-laiton": {
+          "nom": "Noir et laiton",
+          "style_prompt": "Matte black flat cabinets, white marble-look quartz countertops, brushed brass faucet and hardware, black-framed details, warm wood open shelf, wide-plank oak floor."
+        },
+        "shaker-classique": {
+          "nom": "Shaker classique",
+          "style_prompt": "Sage green or soft white shaker cabinets, white quartz countertops, white subway tile backsplash, polished nickel hardware, classic pendant lights, light oak floor."
+        },
+        "scandinave": {
+          "nom": "Scandinave",
+          "style_prompt": "White and pale birch cabinets, light grey quartz countertops, minimal white backsplash, very light oak floor, simple matte black accents, airy and bright."
+        }
+      },
+      "options": {
+        "comptoir": {
+          "nom": "Comptoir",
+          "choix": {
+            "quartz_blanc": {
+              "nom": "Quartz blanc",
+              "prompt": "Use white quartz countertops."
+            },
+            "quartz_fonce": {
+              "nom": "Quartz foncé",
+              "prompt": "Use dark charcoal quartz countertops."
+            }
+          }
+        },
+        "ilot": {
+          "nom": "Îlot",
+          "choix": {
+            "non": {
+              "nom": "Sans îlot",
+              "prompt": ""
+            },
+            "oui": {
+              "nom": "Avec îlot",
+              "prompt": "Add a kitchen island only if the floor space clearly allows it."
+            }
+          }
+        }
+      }
+    },
+    "salle_de_bain": {
+      "nom": "Salle de bain",
+      "room_en": "bathroom",
+      "styles": {
+        "spa-blanc": {
+          "nom": "Spa blanc",
+          "style_prompt": "Large-format white porcelain wall tile, frameless glass walk-in shower, floating white vanity with white quartz top, brushed nickel fixtures, light grey porcelain floor, soft indirect lighting."
+        },
+        "bois-et-pierre": {
+          "nom": "Bois et pierre",
+          "style_prompt": "Warm oak floating vanity with a stone-look quartz top, beige stone-look porcelain tile, glass shower enclosure, matte black fixtures, round mirror with warm backlighting."
+        },
+        "noir-mat": {
+          "nom": "Noir mat",
+          "style_prompt": "Matte black fixtures and black-framed glass shower, white subway wall tile with dark grout, dark slate-look floor tile, white vanity with black hardware, warm wood accents."
+        },
+        "classique": {
+          "nom": "Classique",
+          "style_prompt": "White shaker vanity with a white quartz top, white subway tile, hexagon mosaic floor tile, polished chrome fixtures, framed mirror and classic wall sconces."
+        }
+      },
+      "options": {}
+    },
+    "sous_sol": {
+      "nom": "Sous-sol",
+      "room_en": "unfinished or dated basement",
+      "styles": {
+        "salle-familiale": {
+          "nom": "Salle familiale",
+          "style_prompt": "Fully finished basement: all exposed joists, ducts, pipes, insulation and concrete are covered by a smooth white drywall ceiling and finished painted drywall walls. Finished family room with painted drywall walls in warm white, smooth drywall ceiling with recessed lights, luxury vinyl plank floor in light oak tone, a large sectional sofa, built-in media wall and soft area rug."
+        },
+        "cinema-maison": {
+          "nom": "Cinéma maison",
+          "style_prompt": "Fully finished basement: all exposed joists, ducts, pipes, insulation and concrete are covered by a smooth white drywall ceiling and finished painted drywall walls. Home theatre with dark charcoal walls, acoustic wall panels, plush carpet, tiered recliner seating, a large wall-mounted screen, dimmable recessed lights and LED cove lighting."
+        },
+        "bureau-chambre-amis": {
+          "nom": "Bureau et chambre d'amis",
+          "style_prompt": "Fully finished basement: all exposed joists, ducts, pipes, insulation and concrete are covered by a smooth white drywall ceiling and finished painted drywall walls. Bright home office and guest room with warm white drywall walls, recessed lights, light oak vinyl plank floor, a built-in desk with shelving, and a neatly made bed or daybed."
+        }
+      },
+      "options": {}
+    },
+    "salon": {
+      "nom": "Salon",
+      "room_en": "living room",
+      "styles": {
+        "moderne-lumineux": {
+          "nom": "Moderne lumineux",
+          "style_prompt": "Bright modern living room with warm white walls, wide-plank light oak hardwood floor, recessed lighting, simple white trim, a low-profile sofa and minimal built-in storage."
+        },
+        "chaleureux-bois": {
+          "nom": "Chaleureux bois",
+          "style_prompt": "Warm living room with natural oak floor, wood slat accent wall, warm white walls, built-in oak shelving, soft textured furniture and warm recessed lighting."
+        },
+        "foyer-contemporain": {
+          "nom": "Foyer contemporain",
+          "style_prompt": "Contemporary living room centred on a linear gas fireplace in a floor-to-ceiling large-format tile surround, built-in cabinets on each side, light hardwood floor and recessed lighting."
+        }
+      },
+      "options": {}
+    }
+  }
+}

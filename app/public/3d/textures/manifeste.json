@@ -1,0 +1,40 @@
+{
+ "quartz": {
+  "pouces": 60,
+  "moyenneAlbedo": 0.96,
+  "moyenneRugosite": 0.5
+ },
+ "concrete": {
+  "pouces": [
+   43.3,
+   21.65
+  ],
+  "moyenneAlbedo": 0.9,
+  "normalScale": 0.3,
+  "moyenneRugosite": 0.4999
+ },
+ "platre": {
+  "pouces": 39.4,
+  "moyenneAlbedo": 0.95,
+  "normalScale": 0.6,
+  "moyenneRugosite": 0.5
+ },
+ "grain": {
+  "pouces": 72,
+  "moyenneAlbedo": 0.9,
+  "normalScale": 0.8,
+  "moyenneRugosite": 0.5
+ },
+ "planks": {
+  "pouces": 48,
+  "moyenneAlbedo": 0.87,
+  "normalScale": 1.0,
+  "moyenneRugosite": 0.5077
+ },
+ "butcher": {
+  "pouces": 36,
+  "moyenneAlbedo": 0.87,
+  "normalScale": 1.0,
+  "moyenneRugosite": 0.5
+ }
+}

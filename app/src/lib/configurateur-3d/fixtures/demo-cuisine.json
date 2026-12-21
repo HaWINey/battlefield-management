@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "unite": "po",
+  "plafond": 96,
+  "pieces": [
+    { "id": "cuisine", "nom": "Cuisine", "polygone": [[0, 0], [212, 0], [212, 175], [0, 175]], "plancher": "plancher" },
+    { "id": "sam", "nom": "Salle à manger", "polygone": [[70, 175], [212, 175], [212, 294], [70, 294]], "plancher": "plancher" },
+    { "id": "sdb", "nom": "Salle de bain", "polygone": [[0, 179], [66, 179], [66, 294], [0, 294]], "plancher": "ceramique", "contexte": true }
+  ],
+  "murs": [
+    { "id": "m-evier", "de": [0, 0], "a": [212, 0], "ouvertures": [{ "type": "fenetre", "debut": 123, "largeur": 48, "allege": 40, "hauteur": 44 }] },
+    { "id": "m-frigo", "de": [212, 0], "a": [212, 294], "ouvertures": [{ "type": "passage", "debut": 100, "largeur": 36, "hauteur": 80 }] },
+    { "id": "m-sam-fond", "de": [212, 294], "a": [70, 294], "ouvertures": [
+      { "type": "fenetre", "debut": 42, "largeur": 30, "allege": 36, "hauteur": 48 },
+      { "type": "fenetre", "debut": 92, "largeur": 30, "allege": 36, "hauteur": 48 }
+    ] },
+    { "id": "m-sam-gauche", "de": [70, 294], "a": [70, 175] },
+    { "id": "m-sdb", "de": [70, 175], "a": [0, 175], "ouvertures": [{ "type": "porte", "debut": 14, "largeur": 32, "hauteur": 80 }] },
+    { "id": "m-gauche", "de": [0, 175], "a": [0, 0], "ouvertures": [
+      { "type": "passage", "debut": 0, "largeur": 56, "hauteur": 82 },
+      { "type": "passage", "debut": 56, "largeur": 79, "hauteur": 96 },
+      { "type": "passage", "debut": 135, "largeur": 40, "hauteur": 82 }
+    ] },
+    { "id": "m-sdb-gauche", "de": [0, 294], "a": [0, 179] },
+    { "id": "m-sdb-fond", "de": [66, 294], "a": [0, 294] },
+    { "id": "m-cage-ext", "de": [-44, 183], "a": [-44, -8], "z0": -100, "prolonger": false,
+      "ouvertures": [{ "type": "passage", "debut": 16, "largeur": 44, "allege": 0, "hauteur": 82 }] },
+    { "id": "m-cage-haut", "de": [-48, -4], "a": [-4, -4], "z0": -100, "prolonger": false },
+    { "id": "m-cage-bas", "de": [-4, 171], "a": [-48, 171], "z0": -100, "prolonger": false }
+  ],
+  "elementsFixes": [
+    { "type": "dalle", "id": "palier-haut", "polygone": [[-40, 0], [-4, 0], [-4, 40], [-40, 40]] },
+    { "type": "dalle", "id": "palier-bas", "polygone": [[-40, 119], [-4, 119], [-4, 175], [-40, 175]] },
+    { "type": "dalle", "id": "autre-piece", "polygone": [[-92, 123], [-48, 123], [-48, 167], [-92, 167]] },
+    { "type": "escalier", "id": "esc-monte", "depart": [-40, 40], "direction": "y+", "largeur": 36, "marches": 13, "sens": "monte" },
+    { "type": "escalier", "id": "esc-descend", "depart": [-40, 119], "direction": "y-", "largeur": 36, "marches": 13, "sens": "descend" },
+    { "type": "armoireBas", "id": "remplissage", "mur": "m-evier", "de": 71, "a": 74 },
+    { "type": "armoireBas", "id": "bas-104", "mur": "m-evier", "de": 104, "a": 119 },
+    { "type": "armoireBas", "id": "bas-119", "mur": "m-evier", "de": 119, "a": 131 },
+    { "type": "armoireBas", "id": "bas-evier", "mur": "m-evier", "de": 131, "a": 164 },
+    { "type": "evier", "id": "evier", "mur": "m-evier", "de": 131, "a": 164 },
+    { "type": "armoireBas", "id": "bas-164", "mur": "m-evier", "de": 164, "a": 188 },
+    { "type": "armoireBas", "id": "bas-coin", "mur": "m-evier", "de": 188, "a": 212 },
+    { "type": "dosseret", "id": "dosseret-evier", "mur": "m-evier", "de": 71, "a": 212 },
+    { "type": "hotteCheminee", "id": "hotte", "mur": "m-evier", "de": 74, "a": 104, "profondeur": 20, "style": "inox" },
+    { "type": "armoireBas", "id": "meuble-gauche", "x": 0, "y": 40, "w": 13.5, "d": 79, "face": "x+", "hauteur": 40.5 },
+    { "type": "ilot", "id": "ilot", "x": 66, "y": 66, "w": 78, "d": 24, "face": "y-" },
+    { "type": "tabourets", "id": "tabourets", "positions": [[72, 96], [98, 96], [124, 96]] },
+    { "type": "luminaires", "id": "luminaires", "positions": [[87, 86], [123, 86]] },
+    { "type": "table", "id": "table", "x": 106, "y": 184, "w": 46, "d": 84, "chaises": 6 },
+    { "type": "toilette", "id": "toilette", "x": 6, "y": 264, "w": 20, "d": 30, "face": "y-" },
+    { "type": "vanite", "id": "vanite", "x": 36, "y": 272, "w": 28, "d": 22, "face": "y-" }
+  ],
+  "zones": [
+    {
+      "id": "mur-frigo", "titre": "Mur du frigo", "visibleClient": true, "ordre": 1,
+      "base": [
+        { "type": "frigoEncastre", "id": "frigo", "mur": "m-frigo", "de": 61, "a": 97, "profondeur": 30, "panneauFin": true, "retourDebut": true }
+      ],
+      "variantes": [
+        { "id": "B", "titre": "Armoire de coin + armoire jusqu'au comptoir", "modules": [
+          { "type": "armoireBas", "id": "coin-bas", "mur": "m-frigo", "de": 26, "a": 61 },
+          { "type": "dosseret", "id": "dosseret-frigo", "mur": "m-frigo", "de": 0, "a": 61, "z1": 54 },
+          { "type": "armoireHaut", "id": "coin-haut", "mur": "m-frigo", "de": 0, "a": 33, "profondeur": 15, "hauteur": "plafond" },
+          { "type": "armoireJusquauComptoir", "id": "jusquau-comptoir", "mur": "m-frigo", "de": 33, "a": 59.5 }
+        ] },
+        { "id": "Bvitre", "titre": "Armoire de coin vitrée + armoire jusqu'au comptoir", "modules": [
+          { "type": "armoireBas", "id": "coin-bas", "mur": "m-frigo", "de": 26, "a": 61 },
+          { "type": "dosseret", "id": "dosseret-frigo", "mur": "m-frigo", "de": 0, "a": 61, "z1": 54 },
+          { "type": "armoireHaut", "id": "coin-haut", "mur": "m-frigo", "de": 0, "a": 33, "profondeur": 15, "hauteur": "plafond", "vitree": true },
+          { "type": "armoireJusquauComptoir", "id": "jusquau-comptoir", "mur": "m-frigo", "de": 33, "a": 59.5 }
+        ] },
+        { "id": "vin", "titre": "Armoire de coin + cellier à bouteilles jusqu'au comptoir", "modules": [
+          { "type": "armoireBas", "id": "coin-bas", "mur": "m-frigo", "de": 26, "a": 61 },
+          { "type": "dosseret", "id": "dosseret-frigo", "mur": "m-frigo", "de": 0, "a": 61, "z1": 54 },
+          { "type": "armoireHaut", "id": "coin-haut", "mur": "m-frigo", "de": 0, "a": 33, "profondeur": 15, "hauteur": "plafond" },
+          { "type": "cellier", "id": "cellier", "mur": "m-frigo", "de": 33, "a": 59.5 }
+        ] },
+        { "id": "tablettes", "titre": "Tablettes ouvertes + armoire jusqu'au comptoir", "modules": [
+          { "type": "armoireBas", "id": "coin-bas", "mur": "m-frigo", "de": 26, "a": 61 },
+          { "type": "dosseret", "id": "dosseret-frigo", "mur": "m-frigo", "de": 0, "a": 33 },
+          { "type": "tablettes", "id": "tablettes-coin", "mur": "m-frigo", "de": 0, "a": 33 },
+          { "type": "armoireJusquauComptoir", "id": "jusquau-comptoir", "mur": "m-frigo", "de": 33, "a": 59.5 }
+        ] },
+        { "id": "tabLong", "titre": "Tablettes ouvertes sur toute la longueur", "modules": [
+          { "type": "armoireBas", "id": "coin-bas", "mur": "m-frigo", "de": 26, "a": 61 },
+          { "type": "dosseret", "id": "dosseret-frigo", "mur": "m-frigo", "de": 0, "a": 59.5 },
+          { "type": "tablettes", "id": "tablettes-long", "mur": "m-frigo", "de": 0, "a": 59.5 }
+        ] },
+        { "id": "plafond", "titre": "Armoires du haut jusqu'au plafond", "modules": [
+          { "type": "armoireBas", "id": "coin-bas", "mur": "m-frigo", "de": 26, "a": 61 },
+          { "type": "dosseret", "id": "dosseret-frigo", "mur": "m-frigo", "de": 0, "a": 61, "z1": 54 },
+          { "type": "armoireHaut", "id": "hauts", "mur": "m-frigo", "de": 0, "a": 59.5, "profondeur": 15, "hauteur": "plafond" }
+        ] },
+        { "id": "vitrees", "titre": "Armoires du haut vitrées jusqu'au plafond", "modules": [
+          { "type": "armoireBas", "id": "coin-bas", "mur": "m-frigo", "de": 26, "a": 61 },
+          { "type": "dosseret", "id": "dosseret-frigo", "mur": "m-frigo", "de": 0, "a": 61, "z1": 54 },
+          { "type": "armoireHaut", "id": "hauts", "mur": "m-frigo", "de": 0, "a": 59.5, "profondeur": 15, "hauteur": "plafond", "vitree": true }
+        ] },
+        { "id": "garage", "titre": "Armoire-garage pour petits électros sur le comptoir", "modules": [
+          { "type": "armoireBas", "id": "coin-bas", "mur": "m-frigo", "de": 26, "a": 61 },
+          { "type": "garageElectros", "id": "garage", "mur": "m-frigo", "de": 0, "a": 59.5 }
+        ] },
+        { "id": "garde", "titre": "Garde-manger pleine hauteur à côté du frigo", "modules": [
+          { "type": "armoireBas", "id": "coin-bas", "mur": "m-frigo", "de": 26, "a": 31 },
+          { "type": "colonne", "id": "garde-manger", "mur": "m-frigo", "de": 31, "a": 61, "profondeur": 30, "hauteur": "plafond" },
+          { "type": "dosseret", "id": "dosseret-frigo", "mur": "m-frigo", "de": 0, "a": 31, "z1": 54 },
+          { "type": "armoireHaut", "id": "coin-haut", "mur": "m-frigo", "de": 0, "a": 31, "profondeur": 15, "hauteur": "plafond" }
+        ] }
+      ],
+      "defaut": "B"
+    },
+    {
+      "id": "dessus-comptoir", "titre": "Au-dessus du comptoir (mur de la fenêtre)", "visibleClient": true, "ordre": 2,
+      "variantes": [
+        { "id": "aucune", "titre": "Aucune armoire, céramique jusqu'au plafond", "modules": [] },
+        { "id": "tablettes", "titre": "Tablettes ouvertes en bois", "modules": [
+          { "type": "tablettes", "id": "tablettes-gauche", "mur": "m-evier", "de": 105, "a": 122, "niveaux": [56, 70] },
+          { "type": "tablettes", "id": "tablettes-droite", "mur": "m-evier", "de": 173, "a": 197, "niveaux": [56, 70] }
+        ] },
+        { "id": "armoires", "titre": "Armoires du haut de chaque côté", "modules": [
+          { "type": "armoireHaut", "id": "haut-gauche", "mur": "m-evier", "de": 105, "a": 122 },
+          { "type": "armoireHaut", "id": "haut-droite", "mur": "m-evier", "de": 172, "a": 197 }
+        ] }
+      ],
+      "defaut": "aucune"
+    },
+    {
+      "id": "cuisson", "titre": "Cuisson (hotte cheminée en inox)", "visibleClient": true, "ordre": 3,
+      "variantes": [
+        { "id": "plaque", "titre": "Plaque à induction et four intégré sous le comptoir", "modules": [
+          { "type": "plaqueEtFour", "id": "plaque", "mur": "m-evier", "de": 74, "a": 104 }
+        ] },
+        { "id": "cuisiniere", "titre": "Cuisinière (four non intégré)", "modules": [
+          { "type": "cuisiniere", "id": "cuisiniere", "mur": "m-evier", "de": 74, "a": 104 }
+        ] }
+      ],
+      "defaut": "plaque"
+    },
+    {
+      "id": "buffet", "titre": "Mur de la salle à manger", "visibleClient": true, "ordre": 4,
+      "variantes": [
+        { "id": "existant", "titre": "Buffet avec armoires vitrées",
+          "modules": [
+            { "type": "armoireBas", "id": "buffet-bas", "x": 188, "y": 176, "w": 24, "d": 104, "face": "x-" },
+            { "type": "armoireHaut", "id": "buffet-haut", "x": 199, "y": 184, "w": 13, "d": 88, "face": "x-" },
+            { "type": "colonne", "id": "buffet-colonne", "x": 188, "y": 280, "w": 24, "d": 14, "face": "x-" }
+          ],
+          "murs": [
+            { "id": "gm-haut", "de": [196, 150], "a": [212, 150], "prolonger": false },
+            { "id": "gm-gauche", "de": [186, 176], "a": [186, 160], "prolonger": false },
+            { "id": "gm-bas", "de": [212, 172], "a": [182, 172], "prolonger": false },
+            { "id": "gm-angle", "de": [183.753, 163.875], "a": [199.875, 147.753], "prolonger": false,
+              "ouvertures": [{ "type": "porte", "debut": 3.4, "largeur": 16, "hauteur": 80, "materiau": "armoiresHaut" }] }
+          ] },
+        { "id": "cafe", "titre": "Coin café entre deux colonnes",
+          "modules": [
+            { "type": "colonne", "id": "cafe-colonne-1", "x": 188, "y": 176, "w": 24, "d": 30, "face": "x-" },
+            { "type": "armoireBas", "id": "cafe-bas", "x": 188, "y": 206, "w": 24, "d": 58, "face": "x-" },
+            { "type": "colonne", "id": "cafe-colonne-2", "x": 188, "y": 264, "w": 24, "d": 30, "face": "x-" },
+            { "type": "tablettes", "id": "cafe-tablettes", "x": 202, "y": 206, "w": 10, "d": 58, "face": "x-", "niveaux": [54, 68] }
+          ],
+          "murs": [
+            { "id": "gm-haut", "de": [196, 150], "a": [212, 150], "prolonger": false },
+            { "id": "gm-gauche", "de": [186, 176], "a": [186, 160], "prolonger": false },
+            { "id": "gm-bas", "de": [212, 172], "a": [182, 172], "prolonger": false },
+            { "id": "gm-angle", "de": [183.753, 163.875], "a": [199.875, 147.753], "prolonger": false,
+              "ouvertures": [{ "type": "porte", "debut": 3.4, "largeur": 16, "hauteur": 80, "materiau": "armoiresHaut" }] }
+          ] },
+        { "id": "colonnes", "titre": "Mur complet de colonnes",
+          "modules": [
+            { "type": "colonne", "id": "colonnes", "x": 188, "y": 176, "w": 24, "d": 118, "face": "x-", "portes": 5 }
+          ],
+          "murs": [
+            { "id": "gm-haut", "de": [196, 150], "a": [212, 150], "prolonger": false },
+            { "id": "gm-gauche", "de": [186, 176], "a": [186, 160], "prolonger": false },
+            { "id": "gm-bas", "de": [212, 172], "a": [182, 172], "prolonger": false },
+            { "id": "gm-angle", "de": [183.753, 163.875], "a": [199.875, 147.753], "prolonger": false,
+              "ouvertures": [{ "type": "porte", "debut": 3.4, "largeur": 16, "hauteur": 80, "materiau": "armoiresHaut" }] }
+          ] },
+        { "id": "coulissant", "titre": "Portes coulissantes pleine hauteur (garde-manger intégré)", "modules": [
+          { "type": "portesCoulissantes", "id": "coulissant", "x": 182, "y": 146, "w": 30, "d": 148, "face": "x-" }
+        ] }
+      ],
+      "defaut": "existant"
+    }
+  ],
+  "finis": {
+    "armoiresHaut": { "catalogue": "armoires", "defaut": "grege" },
+    "armoiresBas": { "catalogue": "armoires", "defaut": "noir", "inclut": ["ilot"] },
+    "comptoir": { "catalogue": "comptoirs", "defaut": "quartz-blanc-pur" },
+    "dosseret": { "catalogue": "dosserets", "defaut": "zellige-blanc-casse" },
+    "poignees": { "catalogue": "quincaillerie", "defaut": "noir-mat" },
+    "plancher": { "catalogue": "planchers", "defaut": "chene-pale" },
+    "murs": { "catalogue": "peinture", "defaut": "blanc" }
+  },
+  "vues": [
+    { "id": "cuisine", "titre": "Cuisine", "cible": [120, 10, 42], "distance": 320, "theta": 0.12, "phi": 1.3 },
+    { "id": "frigo", "titre": "Mur du frigo", "cible": [212, 60, 45], "distance": 200, "theta": -1.45, "phi": 1.35 },
+    { "id": "sam", "titre": "Salle à manger", "cible": [180, 245, 35], "distance": 130, "theta": -2.41, "phi": 1.38 },
+    { "id": "ensemble", "titre": "Vue d'ensemble", "cible": [100, 150, 10], "distance": 460, "theta": 0.55, "phi": 0.75 },
+    { "id": "haut", "titre": "Vue de haut", "cible": [90, 150, 0], "distance": 520, "theta": 0, "phi": 0.02, "visibleClient": false },
+    { "id": "escaliers", "titre": "Escaliers", "cible": [-30, 110, -10], "distance": 340, "theta": -0.9, "phi": 0.75, "murs": "caches", "visibleClient": false }
+  ],
+  "client": {
+    "titre": "Cuisine d'Annie Exemple",
+    "sousTitre": "Votre projet de cuisine",
+    "intro": "Explorez votre future cuisine en 3D. Choisissez une disposition et vos couleurs : la maquette change en direct. Vous pouvez aussi cliquer directement sur un élément de la cuisine.",
+    "contact": "Jean · 418 555-0142"
+  }
+}

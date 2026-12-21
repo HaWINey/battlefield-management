@@ -1,0 +1,725 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Habillage « verre » (2026-10-29) : cartes translucides floutées sur un fond à halos.
+     Les couleurs de marque (accent, halos, liserés) servent aux FONDS ; le texte coloré
+     passe par des variantes plus contrastées (--primary-texte, --destructive-texte),
+     branchées sur text-primary / text-destructive dans tailwind.config.ts.
+     Contraste mesuré ≥ 4,5:1 au pire endroit du fond (voir le rapport de la passe). */
+  :root {
+    --background: 336 38.5% 97.5%;
+    --foreground: 290 18.8% 12.5%;
+    --card: 280 23.1% 97.5%;
+    --card-foreground: 290 18.8% 12.5%;
+    --popover: 300 33.3% 98.8%;
+    --popover-foreground: 290 18.8% 12.5%;
+    --primary: 339 64.7% 46.7%;
+    --primary-foreground: 0 0% 100%;
+    --primary-texte: 336.3 67.6% 41.2%;
+    --secondary: 321.8 33.3% 93.5%;
+    --secondary-foreground: 290 18.8% 12.5%;
+    --muted: 291.4 21.2% 93.5%;
+    --muted-foreground: 288.8 9.8% 32.2%;
+    --accent: 339.4 73.5% 54.1%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 73.9% 45.1%;
+    --destructive-foreground: 0 0% 100%;
+    --destructive-texte: 0 73.7% 41.8%;
+    --border: 294.5 18.6% 88.4%;
+    --input: 291.4 17.9% 84.7%;
+    --ring: 339 64.7% 46.7%;
+    --radius: 0.75rem;
+
+    /* Verre */
+    --verre-fond: rgba(255, 255, 255, 0.62);
+    --verre-bord: rgba(255, 255, 255, 0.9);
+    --verre-reflet: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    --verre-ombre: 0 20px 50px rgba(98, 42, 76, 0.1);
+    --verre-ombre-survol: 0 26px 60px rgba(98, 42, 76, 0.14);
+    --verre-flou: blur(26px) saturate(160%);
+
+    /* Fond de page */
+    --page-degrade: linear-gradient(170deg, #fbf6f8 0%, #f2ecf4 55%, #efe9f3 100%);
+    --halo-1: rgb(224 52 111 / 0.154);
+    --halo-2: rgb(155 123 255 / 0.14);
+    --halo-3: rgb(255 174 122 / 0.154);
+    --jauge: linear-gradient(90deg, #e0346f, #9b7bff);
+
+    /* Module 13 R19 : couleurs autrefois codées en dur dans les composants (logo « BM », halos et lueurs du
+       bandeau, fond du bandeau), en triplets RVB — MÊMES couleurs (pink-700, fuchsia-600, pink-500, #241c28,
+       #1c1822, #2a1d29). Une autre organisation les reçoit de son thème (lib/marque/theme.ts). */
+    --marque-fonce: 190 24 93;
+    --marque-halo: 192 38 211;
+    --marque-lueur: 236 72 153;
+    --bandeau-de: 36 28 40;
+    --bandeau-via: 28 24 34;
+    --bandeau-a: 42 29 41;
+
+    /* Socle de design (2026-12-02) : jetons d'état. Plein = mêmes teintes que les anciennes classes
+       (emerald-600, amber-500, sky-600) ; -texte = version lisible sur le fond (≥ 4,5:1) ; -doux = fond pâle ;
+       -bord = liseré. Identiques pour toutes les organisations (pas tirés de la marque). */
+    --success: 161.4 93.5% 30.4%;
+    --success-foreground: 0 0% 100%;
+    --success-texte: 163.1 93.5% 24.3%;
+    --success-doux: 151.8 81% 95.9%;
+    --success-bord: 152.4 76% 80.4%;
+    --warning: 37.7 92.1% 50.2%;
+    --warning-foreground: 0 0% 100%;
+    --warning-texte: 26 90.5% 37.1%;
+    --warning-doux: 48 100% 96.1%;
+    --warning-bord: 48 96.6% 76.7%;
+    --info: 200.4 98% 39.4%;
+    --info-foreground: 0 0% 100%;
+    --info-texte: 201.3 96.3% 32.2%;
+    --info-doux: 204 100% 97.1%;
+    --info-bord: 200.6 94.4% 86.1%;
+    --destructive-doux: 0 85.7% 97.3%;
+    --destructive-bord: 0 96.3% 89.4%;
+  }
+
+  .dark {
+    --background: 282 41.7% 4.7%;
+    --foreground: 0 0% 100%;
+    --card: 280 17.6% 10%;
+    --card-foreground: 0 0% 100%;
+    --popover: 280 17.6% 10%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 338.4 100% 65.1%;
+    --primary-foreground: 282 41.7% 4.7%;
+    --primary-texte: 338 100% 78%;
+    --secondary: 277.5 20% 15.7%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 280 17.6% 13.3%;
+    --muted-foreground: 280 7.8% 69.8%;
+    --accent: 338.4 100% 65.1%;
+    --accent-foreground: 282 41.7% 4.7%;
+    --destructive: 0 67.4% 42.2%;
+    --destructive-foreground: 0 0% 100%;
+    --destructive-texte: 0 100% 77.1%;
+    --border: 281.5 14.9% 17.1%;
+    --input: 281.2 14.5% 21.6%;
+    --ring: 338.4 100% 65.1%;
+
+    --verre-fond: rgba(255, 255, 255, 0.055);
+    --verre-bord: rgba(255, 255, 255, 0.11);
+    --verre-reflet: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    --verre-ombre: 0 24px 60px rgba(0, 0, 0, 0.42);
+    --verre-ombre-survol: 0 30px 70px rgba(0, 0, 0, 0.5);
+
+    --page-degrade: linear-gradient(170deg, #0e0711 0%, #0e0711 100%);
+    --halo-1: rgb(255 77 141 / 0.21);
+    --halo-2: rgb(122 77 255 / 0.182);
+    --halo-3: rgb(255 138 92 / 0.112);
+    --jauge: linear-gradient(90deg, #ff4d8d, #7a4dff);
+
+    --success: 160.1 84.1% 39.4%;
+    --success-foreground: 0 0% 100%;
+    --success-texte: 156.2 71.6% 66.9%;
+    --success-doux: 163 50% 11%;
+    --success-bord: 162 60% 22%;
+    --warning: 37.7 92.1% 50.2%;
+    --warning-foreground: 282 41.7% 4.7%;
+    --warning-texte: 45.9 96.7% 64.5%;
+    --warning-doux: 38 60% 10%;
+    --warning-bord: 36 70% 24%;
+    --info: 198.6 88.7% 48.4%;
+    --info-foreground: 282 41.7% 4.7%;
+    --info-texte: 198.4 93.2% 72.4%;
+    --info-doux: 201 60% 11%;
+    --info-bord: 200 65% 25%;
+    --destructive-doux: 0 50% 11%;
+    --destructive-bord: 0 60% 26%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    /* Chiffres à chasse fixe partout : les colonnes de montants s'alignent
+       dans les tableaux comptables, la paie et les rapports. */
+    font-variant-numeric: tabular-nums;
+    background-image: var(--page-degrade);
+    background-attachment: fixed;
+  }
+  /* Halos du fond : calque fixe derrière tout le contenu, éloigné des titres
+     (coin haut droit, bas gauche, bas droit). */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: -12vh 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(42vmax 36vmax at 92% 8%, var(--halo-1), transparent 70%),
+      radial-gradient(40vmax 34vmax at 6% 92%, var(--halo-2), transparent 70%),
+      radial-gradient(36vmax 30vmax at 88% 96%, var(--halo-3), transparent 70%);
+  }
+
+  /* Titres : présence typographique — tracking serré, pas de mot orphelin. */
+  h1, h2, h3 {
+    @apply tracking-tight;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.25);
+  }
+
+  /* Barres de défilement fines et discrètes */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted-foreground) / 0.3) transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.25);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.5);
+  }
+}
+
+/* ── iPhone / écrans tactiles (CRM seulement : body:has([data-app-shell]), les pages publiques OPERATRICE gardent leur rendu) ──
+   1. Safari iOS ZOOME la page dès qu'on touche un champ dont le texte fait moins de 16 px, et ne dézoome pas
+      ensuite : on force 16 px aux champs sur les écrans tactiles (souris : inchangé, text-sm reste).
+   2. Pas d'agrandissement automatique du texte en paysage.
+   3. Le reflet gris au toucher des liens/boutons est remplacé par les états :active du thème. */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+@media (pointer: coarse) {
+  body:has([data-app-shell]) :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]), select, textarea):not([class*="text-lg"], [class*="xl"]) {
+    font-size: 16px !important;
+  }
+  body:has([data-app-shell]) {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+/* Grilles du CRM sur téléphone : un enfant de grille garde par défaut la largeur de son contenu (min-width: auto) :
+   un tableau ou une longue ligne élargissait toute la colonne et la page glissait de côté sous le doigt. */
+@media (max-width: 767px) {
+  [data-app-shell] main .grid > * {
+    min-width: 0;
+  }
+  /* Une liste déroulante (16 px au toucher) ne dépasse jamais sa colonne. */
+  [data-app-shell] main select {
+    max-width: 100%;
+  }
+}
+
+/* Accessibilité : couper les animations si l'utilisateur les réduit */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Verre : surface des cartes (components/ui/card.tsx) ──
+   Dans @layer components : une classe utilitaire passée à <Card className=…>
+   (bg-*, border-*, shadow-*) garde la priorité, comme avant. */
+@layer components {
+  .carte-verre {
+    background-color: hsl(var(--card));
+    border-color: var(--verre-bord);
+    box-shadow: var(--verre-reflet), var(--verre-ombre);
+  }
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .carte-verre {
+      background-color: var(--verre-fond);
+      -webkit-backdrop-filter: var(--verre-flou);
+      backdrop-filter: var(--verre-flou);
+    }
+  }
+  /* Écran tactile (iPhone) : le flou d'arrière-plan de CHAQUE carte est recalculé à chaque image pendant le
+     défilement → saccades sur les longues pages. Carte pleine (même couleur que sans prise en charge du flou). */
+  @media (pointer: coarse) {
+    .carte-verre {
+      background-color: hsl(var(--card));
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+  /* Le flou crée un contexte d'empilement par carte : une liste déroulante qui
+     dépasse passerait sous la carte suivante. La carte où l'on tape passe devant. */
+  .carte-verre:focus-within {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+/* Micro-animations : soulèvement au survol (souris seulement). */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .carte-verre {
+    transition: translate 0.2s ease, box-shadow 0.2s ease;
+  }
+  .carte-verre:hover {
+    translate: 0 -3px;
+    box-shadow: var(--verre-reflet), var(--verre-ombre-survol);
+  }
+}
+
+/* Défilement : c'est le DOCUMENT qui défile (le <main> du CRM grandit avec son contenu),
+   d'où scroll(root). Sans prise en charge (Firefox) : rien de tout ça, page statique. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Jauge fine en haut, qui se remplit au rythme du défilement. */
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      z-index: 45;
+      pointer-events: none;
+      background: var(--jauge);
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      animation: verre-jauge linear both;
+      animation-timeline: scroll(root block);
+    }
+    /* Halos en parallaxe : ils glissent plus lentement que le contenu. */
+    body::before {
+      animation: verre-parallaxe linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+@keyframes verre-jauge {
+  to { transform: scaleX(1); }
+}
+@keyframes verre-parallaxe {
+  from { transform: translateY(0); }
+  to { transform: translateY(-8vh); }
+}
+
+/* react-big-calendar : styles de base importés via le composant */
+.rbc-calendar {
+  font-size: 0.85rem;
+}
+
+/* Thème sombre pour react-big-calendar */
+.dark .rbc-calendar {
+  color: hsl(var(--foreground));
+}
+.dark .rbc-off-range-bg {
+  background: hsl(0 0% 10%);
+}
+.dark .rbc-off-range {
+  color: hsl(var(--muted-foreground));
+}
+.dark .rbc-today {
+  background: hsl(var(--primary) / 0.14);
+}
+.dark .rbc-header,
+.dark .rbc-month-view,
+.dark .rbc-day-bg,
+.dark .rbc-month-row,
+.dark .rbc-time-view,
+.dark .rbc-time-content,
+.dark .rbc-time-header-content,
+.dark .rbc-timeslot-group,
+.dark .rbc-day-bg + .rbc-day-bg,
+.dark .rbc-month-row + .rbc-month-row {
+  border-color: hsl(var(--border)) !important;
+}
+.dark .rbc-toolbar button {
+  color: hsl(var(--foreground));
+  border-color: hsl(var(--border));
+}
+.dark .rbc-toolbar button:hover,
+.dark .rbc-toolbar button:focus {
+  background: hsl(var(--muted));
+  color: hsl(var(--foreground));
+}
+.dark .rbc-toolbar button.rbc-active {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+.dark .rbc-show-more {
+  color: hsl(var(--primary));
+  background: transparent;
+}
+
+/* ── Landing page publique (charte Battlefield v1.0) ── */
+.lp-hazard {
+  height: 10px;
+  background: repeating-linear-gradient(-45deg, #f26419 0 14px, #14161a 14px 28px);
+}
+.lp-hazard-thin { height: 5px; }
+.lp-msg {
+  opacity: 0;
+  animation: lp-msg-in 0.5s ease-out forwards;
+}
+@keyframes lp-msg-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Entrée du hero : cascade au chargement (transform/opacity seulement) */
+.lp-hero-in {
+  opacity: 0;
+  animation: lp-msg-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Révélation au défilement : .lp-reveal passe à .is-visible via IntersectionObserver */
+.lp-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--lp-delay, 0ms);
+}
+.lp-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Marquee des corps de métier : bande cinétique, une seule par page */
+.lp-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: lp-marquee 28s linear infinite;
+}
+@keyframes lp-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-reveal { opacity: 1; transform: none; }
+  .lp-marquee-track { animation: none; }
+}
+
+/* Page « Comparer » des fiches : lecture seule stricte — aucune commande qui modifie (écran ET papier). */
+body:has([data-impression]) [data-hors-comparer] {
+  display: none !important;
+}
+
+/* ── Impression de la page « Comparer » des fiches de mesures (PDF depuis le navigateur) ──
+   Ne s'applique QUE si la page contient [data-impression] : les autres pages du CRM
+   s'impriment comme avant. On retire les menus du CRM et on laisse le contenu s'étaler
+   sur plusieurs pages (le <main> défile normalement dans un conteneur à hauteur fixe). */
+@page comparaison {
+  size: A4 landscape;
+  margin: 10mm;
+}
+@media print {
+  /* Format appliqué à TOUTE la page imprimée (sinon ce qui suit le bloc ouvre une page vide au format par défaut). */
+  body:has([data-impression]) {
+    page: comparaison;
+  }
+  body:has([data-impression]) aside,
+  body:has([data-impression]) header,
+  body:has([data-impression]) nav,
+  body:has([data-impression]) [role="status"] {
+    display: none !important;
+  }
+  body:has([data-impression]) main {
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+  body:has([data-impression]) .min-h-dvh {
+    min-height: 0 !important;
+  }
+  body:has([data-impression]) .animate-fade-up,
+  body:has([data-impression]) .entree-page > *,
+  body:has([data-impression]) .entree-page > * > *,
+  body:has([data-impression]) .cascade > * {
+    animation: none !important;
+    transform: none !important;
+  }
+  [data-impression] {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  /* Fond blanc (pas le dégradé décoratif du CRM) et cartes sans ombre sur papier. */
+  html:has([data-impression]),
+  body:has([data-impression]),
+  body:has([data-impression]) main,
+  body:has([data-impression]) .min-h-dvh {
+    background: #fff !important;
+    background-image: none !important;
+  }
+  body:has([data-impression]) *::before,
+  body:has([data-impression]) *::after {
+    background-image: none !important;
+  }
+  [data-impression] .shadow-sm {
+    box-shadow: none !important;
+  }
+  /* En-tête + les deux plans sur la PREMIÈRE page (A4 paysage) ; le résumé suit. */
+  [data-impression] [data-plan-compare] svg {
+    max-height: 118mm;
+    width: 100%;
+  }
+}
+
+/* ── Impression GLOBALE : fond blanc, encre noire, aucun halo, aucun flou, aucune ombre ──
+   Les variables repassent en clair (une page imprimée en thème sombre sortait en texte
+   blanc sur papier blanc). Les couleurs des plans (SVG) et des badges ne sont pas touchées. */
+@media print {
+  :root,
+  .dark {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 0%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 20%;
+    --primary-texte: 0 0% 0%;
+    --border: 0 0% 80%;
+    --input: 0 0% 80%;
+    --verre-fond: #fff;
+    --verre-bord: #ccc;
+  }
+  html,
+  body {
+    background: #fff !important;
+    background-image: none !important;
+    color: #000 !important;
+  }
+  body::before,
+  body::after {
+    display: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .carte-verre {
+    background-color: #fff !important;
+    border-color: #ccc !important;
+    translate: none !important;
+  }
+}
+
+
+/* ── Entrée de page du CRM (AppShell, rejouée à chaque navigation) ──
+   Les blocs de la page (enfants de la racine de la page) apparaissent en cascade.
+   fill-mode « backwards » : l'état de départ s'applique pendant le délai, et AUCUN style
+   ne reste après l'animation (un transform résiduel casserait les éléments position:fixed). */
+@keyframes entree-bloc {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* Courte et sans flou : la page doit paraître instantanée (tout est visible en moins de 0,35 s). */
+@media (prefers-reduced-motion: no-preference) {
+  .entree-page > * > *,
+  .cascade > * {
+    animation: entree-bloc 0.22s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .entree-page > * > *:nth-child(2), .cascade > *:nth-child(2) { animation-delay: 30ms; }
+  .entree-page > * > *:nth-child(3), .cascade > *:nth-child(3) { animation-delay: 60ms; }
+  .entree-page > * > *:nth-child(4), .cascade > *:nth-child(4) { animation-delay: 90ms; }
+  .entree-page > * > *:nth-child(n + 5), .cascade > *:nth-child(n + 5) { animation-delay: 110ms; }
+}
+
+/* Pastille « nouveau » : petit rebond quand le nombre apparaît ou change (components/pastilles.tsx). */
+@keyframes pastille-pop {
+  0% { transform: scale(0.4); opacity: 0; }
+  60% { transform: scale(1.18); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pastille-pop { animation: pastille-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+}
+
+/* ── Bandeau « poste de commande » (components/poste/bandeau.tsx) ── */
+@keyframes bandeau-derive {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-40px, 24px) scale(1.12); }
+}
+@keyframes bandeau-derive-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(60px, -20px) scale(0.92); }
+}
+@keyframes bandeau-reflet {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(450%); opacity: 0; }
+}
+.bandeau-reflet { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .bandeau-halo { animation: bandeau-derive 18s ease-in-out infinite; }
+  .bandeau-halo-2 { animation: bandeau-derive-2 22s ease-in-out infinite; }
+  .bandeau-reflet { animation: bandeau-reflet 1.4s cubic-bezier(0.4, 0, 0.2, 1) 0.25s both; }
+}
+
+/* Squelettes de chargement : reflet qui glisse (app/(app)/loading.tsx). */
+@keyframes squelette-reflet {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+/* Écran de chargement : invisible les 250 premières ms (une page rapide ne le montre jamais). */
+@keyframes chargement-retarde {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.chargement-retarde { animation: chargement-retarde 0.2s ease-out 0.25s both; }
+/* Barre de navigation (components/prechargement-intention.tsx) : avance vite puis ralentit, sans jamais finir seule. */
+@keyframes barre-navigation {
+  from { transform: scaleX(0.08); }
+  to { transform: scaleX(0.92); }
+}
+.barre-navigation { transform-origin: left; transform: scaleX(0.4); }
+@media (prefers-reduced-motion: no-preference) {
+  .barre-navigation { animation: barre-navigation 6s cubic-bezier(0.1, 0.7, 0.2, 1) both; }
+}
+.squelette {
+  border-radius: 0.75rem;
+  background: linear-gradient(90deg, hsl(var(--muted)) 25%, hsl(var(--muted) / 0.45) 50%, hsl(var(--muted)) 75%);
+  background-size: 200% 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .squelette { animation: squelette-reflet 1.6s linear infinite; }
+}
+
+/* ── Lignes et cartes qui ouvrent une fiche (components/ligne-cliquable.ts, tableau des leads) ──
+   Survol : barre de couleur plus marquée (lignes) ou carte soulevée ; clic : léger enfoncement ;
+   pendant l'ouverture de la fiche : pulsation de la couleur de marque (.ligne-ouvre), jusqu'au changement de page.
+   Aucun transform ne reste après l'animation (pas d'effet sur les éléments position:fixed). */
+@keyframes ligne-ouvre {
+  from { background-color: hsl(var(--primary) / 0.06); }
+  to { background-color: hsl(var(--primary) / 0.16); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  tr.ligne-cliquable {
+    transition: background-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  tr.ligne-cliquable:hover {
+    background-color: hsl(var(--primary) / 0.05);
+    box-shadow: inset 4px 0 0 hsl(var(--primary));
+  }
+  tr.ligne-cliquable:active {
+    background-color: hsl(var(--primary) / 0.12);
+  }
+  .carte-lead {
+    transition: translate 0.18s ease, box-shadow 0.18s ease, scale 0.12s ease;
+  }
+  .carte-lead:hover {
+    translate: 0 -2px;
+    box-shadow: 0 6px 16px -6px hsl(var(--foreground) / 0.25);
+  }
+  .carte-lead:active {
+    scale: 0.98;
+  }
+  .ligne-ouvre {
+    cursor: progress;
+    animation: ligne-ouvre 0.5s ease-in-out infinite alternate;
+  }
+}
+
+/* ── Tableau des leads : prendre une carte « comme un Mii » (leads-board.tsx) ──
+   La carte tenue (portail dans <body>) pend sous le pointeur ; son balancement est calculé en JS.
+   Ici : le « pop » quand on l'attrape, l'emplacement vide qu'elle laisse, la colonne visée et le rebond à l'atterrissage. */
+@keyframes carte-prise {
+  0% { scale: 1; }
+  45% { scale: 1.12; }
+  100% { scale: 1.05; }
+}
+@keyframes carte-atterrit {
+  0% { transform: translateY(-10px) scale(1.06); }
+  45% { transform: translateY(0) scale(0.95, 1.04); }
+  70% { transform: translateY(-3px) scale(1.02); }
+  100% { transform: none; }
+}
+.carte-tenue {
+  scale: 1.05;
+  cursor: grabbing;
+  box-shadow: 0 18px 32px -10px hsl(var(--foreground) / 0.35), 0 0 0 2px hsl(var(--primary) / 0.5);
+}
+.carte-vide {
+  opacity: 0.35;
+  outline: 2px dashed hsl(var(--primary) / 0.5);
+  outline-offset: -2px;
+}
+.colonne-leads {
+  transition: background-color 0.15s ease, scale 0.15s ease;
+}
+.colonne-survolee {
+  background-color: hsl(var(--primary) / 0.08);
+}
+/* ── Piles par type de travaux (plan 19, components/leads/pile-type.tsx) ──
+   Les cartes de dessous s'écartent un peu au survol ; une pile qui reçoit une carte pulse ; une pile ouverte se déplie. */
+@keyframes pile-pulse {
+  0% { scale: 1; }
+  35% { scale: 1.05; }
+  100% { scale: 1; }
+}
+@keyframes carte-deplie {
+  0% { opacity: 0; transform: translateY(-14px) scale(0.97); }
+  100% { opacity: 1; transform: none; }
+}
+.pile-leads .pile-couche-1,
+.pile-leads .pile-couche-2,
+.pile-leads .pile-dessus {
+  transition: translate 0.18s ease, box-shadow 0.18s ease;
+}
+.pile-leads:hover .pile-dessus {
+  translate: 0 -2px;
+  box-shadow: 0 6px 16px -6px hsl(var(--foreground) / 0.25);
+}
+.pile-leads:hover .pile-couche-1 { translate: 0 2px; }
+.pile-leads:hover .pile-couche-2 { translate: 0 4px; }
+.pile-leads:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 2px;
+  border-radius: 0.375rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pile-pulse {
+    animation: pile-pulse 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .carte-deplie {
+    animation: carte-deplie 0.28s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .carte-tenue {
+    animation: carte-prise 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  .colonne-survolee {
+    scale: 1.015;
+  }
+  .carte-atterrit {
+    animation: carte-atterrit 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  }
+}
+
+/* ── Graphiques des rapports comptables (lot 5) : palette catégorielle validée (ordre fixe), clair et sombre ── */
+:root {
+  --viz-1: #2a78d6; --viz-2: #eb6834; --viz-3: #1baf7a; --viz-4: #eda100;
+  --viz-5: #e87ba4; --viz-6: #008300; --viz-7: #6250d6; --viz-autre: #a3a29b;
+}
+.dark {
+  --viz-1: #3987e5; --viz-2: #d95926; --viz-3: #199e70; --viz-4: #c98500;
+  --viz-5: #d55181; --viz-6: #0ca30c; --viz-7: #9085e9; --viz-autre: #6b6a64;
+}

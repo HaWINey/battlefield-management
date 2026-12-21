@@ -1,0 +1,12 @@
+/* Bouton « Image réaliste » : fenêtre de calcul (complète configurateur.module.css : .outil, .voile, .recap). */
+.cadre { position: relative; background: #ece8e3; border-radius: 8px; overflow: hidden; aspect-ratio: var(--ratio, 16 / 10); margin: 6px 0 12px; }
+.cadre canvas, .cadre img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.attente { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; color: var(--mute, #6b6164); }
+.barre { height: 6px; border-radius: 3px; background: var(--line, #e4dcd8); overflow: hidden; }
+.barre > span { display: block; height: 100%; background: var(--accent, #b23a58); transition: width .25s ease-out; }
+.ligne { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--mute, #6b6164); margin: 6px 0 12px; }
+.boutons { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+.boutons button { font: inherit; font-size: 13px; font-weight: 600; border-radius: 999px; padding: 9px 16px; cursor: pointer; border: 1px solid var(--accent, #b23a58); background: #fff; color: var(--accent, #b23a58); }
+.boutons button.primaire { background: var(--accent, #b23a58); color: #fff; }
+.boutons button:disabled { opacity: .6; cursor: default; }
+.erreur { font-size: 13px; color: #9b1c1c; margin: 6px 0 12px; }

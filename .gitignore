@@ -1,0 +1,28 @@
+# Secrets
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# Dépendances / artefacts de build
+node_modules/
+app/.next/
+app/next-env.d.ts
+app/tsconfig.tsbuildinfo
+app/uploads/
+# Tuiles de la carte porte-à-porte (plan 18, app/scripts/pap/tuiles-extraire.sh)
+/tuiles/
+
+# Données locales, sauvegardes, outils
+backups/
+captures-redesign/
+graphify-out/
+app/graphify-out/
+*.bak
+*.bak-*
+*.bak.*
+
+# Cache du crochet de design « impeccable » : réécrit à chaque modification de fichier, ne doit pas salir l'arbre
+.impeccable/hook.cache.json
+app/.captures-configurateur/
+app/public/configurateur/

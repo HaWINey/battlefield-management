@@ -1,0 +1,25 @@
+// Captures du moteur v2 (jour, soir, murs auto, couleur par mur, cadrage). Usage : node scripts/configurateur/captures-v2.mjs <sortie>
+import { build } from "esbuild";
+import { createRequire } from "node:module";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+const ici = path.dirname(fileURLToPath(import.meta.url));
+const sortie = path.resolve(process.argv[2]);
+fs.mkdirSync(sortie, { recursive: true });
+const { chromium } = createRequire(import.meta.url)("playwright");
+const r = await build({ entryPoints: [path.join(ici, "demo-entree.ts")], bundle: true, write: false, format: "iife", logLevel: "error" });
+fs.writeFileSync(path.join(sortie, "demo.html"), `<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0}#v3d{position:relative;width:1100px;height:720px}</style></head><body><div id="v3d"></div><script>${r.outputFiles[0].text}</script></body></html>`);
+const nav = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
+const p = await nav.newPage({ viewport: { width: 1100, height: 720 } });
+const err = []; p.on("pageerror", (e) => err.push(String(e))); p.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") err.push(m.text()); });
+await p.goto("file://" + path.join(sortie, "demo.html"));
+await p.waitForFunction(() => window.demo, null, { timeout: 60000 });
+const etape = async (nom, f) => { await p.evaluate(f); await p.waitForTimeout(1200); await p.evaluate(() => window.demo.moteur.rendre()); await p.locator("#v3d canvas").first().screenshot({ path: path.join(sortie, `${nom}.png`) }); };
+await etape("1-cuisine-jour", () => { const m = window.demo.moteur; m.setVue("cuisine", { anime: false }); });
+await etape("2-cuisine-soir", () => { const m = window.demo.moteur; m.setAmbiance("soir"); });
+await etape("3-ensemble-auto", () => { const m = window.demo.moteur; m.setAmbiance("jour"); m.setMurs("auto"); m.setVue({ id: "x", titre: "x", cible: [100, 150, 10], distance: 420, theta: 2.6, phi: 1.05, murs: "auto" }, { anime: false }); });
+await etape("4-mur-couleur", () => { const m = window.demo.moteur; m.setChoix({ murs: { "m-sam-gauche": "terracotta" } }, { fondu: false }); m.cadrerSur({ mur: "m-sam-gauche" }, { anime: false }); });
+await etape("5-cadrage-frigo", () => { const m = window.demo.moteur; m.setChoix({ variantes: { "mur-frigo": "vin" } }, { fondu: false }); m.cadrerSur({ zone: "mur-frigo" }, { anime: false }); });
+await nav.close();
+console.log(err.length ? "ERREURS:\n" + err.join("\n") : "aucune erreur");
